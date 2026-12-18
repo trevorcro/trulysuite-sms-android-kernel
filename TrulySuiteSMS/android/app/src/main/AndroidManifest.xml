@@ -1,0 +1,101 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Truly Suite SMS (split from SMS + Spam Shield for Google Play, the
+         user asked, 2026-11-16): the texting app with the fewest
+         permissions. Texts and picture messages and the SMS role are
+         truly_sms's manifest; READ_CONTACTS, POST_NOTIFICATIONS,
+         RECEIVE_BOOT_COMPLETED and VIBRATE come with truly_device,
+         truly_telephony and truly_reminders. No camera, microphone or Do
+         Not Disturb (truly_sms takes photos through the phone's own camera
+         app), no account, no Firebase. -->
+    <!-- NO INTERNET AT ALL (the user asked, 2026-11-16). Picture messages go
+         through Android's MMS service, which does the network itself; link
+         previews are off (SmsThreadPage.linkPreviews, main.dart). Removed
+         here too in case a library ever brings it back. -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+    <!-- Texts our other apps ask this app to send (Spam Shield + Voicemail's
+         link to a missed caller, the link handed over in the request) are
+         truly_sms's shared receiver (truly_telephony AutoReplies.kt), under
+         com.trulysuite.permission.SEND_AUTO_REPLY, a signature permission
+         truly_sms_request declares: only an app signed with our release
+         key can ask, and this app and Spam Shield + Voicemail must share
+         that key. Sent only while this is the default SMS app, each one
+         marked "Sent automatically by Spam Shield + Voicemail". -->
+    <!-- The other Truly signature permissions are not shared (as the Phone,
+         the Hub and Spam Shield, 2026-10-29): an app declaring one signed
+         with another key could not be installed beside it. -->
+    <permission android:name="com.trulysuite.permission.TRULY_NOTICES" tools:node="remove" />
+    <uses-permission android:name="com.trulysuite.permission.TRULY_NOTICES" tools:node="remove" />
+    <permission android:name="org.unifiedhub.permission.SHARED_SIGN_IN" tools:node="remove" />
+    <uses-permission android:name="org.unifiedhub.permission.SHARED_SIGN_IN" tools:node="remove" />
+    <permission android:name="com.trulysuite.permission.CALL_EVENTS" tools:node="remove" />
+    <uses-permission android:name="com.trulysuite.permission.CALL_EVENTS" tools:node="remove" />
+    <!-- It reads no call log and places no calls: it has no truly_dialer,
+         where the phone-app permissions and the phone role's parts live
+         (the user asked, 2026-10-26), so Play sees an SMS app only. -->
+    <application
+        android:label="Truly Suite SMS App"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher">
+        <activity android:screenOrientation="portrait"
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- NO NOTIFICATION ACCESS (the user asked, 2026-11-16): truly_hub is
+             here only for the texts' screens (truly_hub_sms), and brings
+             truly_notification_access's listener with it; both it and the
+             Hub's handler are taken out, so Android never lists this app
+             for notification access. (To tidy: truly_hub_sms and the
+             contact picker in a package without the listener.) -->
+        <service
+            android:name="org.unifiedhub.truly_notification_access.TrulyNotificationListener"
+            tools:node="remove" />
+        <meta-data
+            android:name="org.unifiedhub.truly_notification_access.handler.hub"
+            tools:node="remove" />
+        <!-- The shared providers answer no other app: the permissions that
+             guarded them are removed above. This app still uses them. -->
+        <provider android:name="org.unifiedhub.truly_device.SharedFrequencyProvider" android:exported="false" tools:replace="android:exported" />
+        <provider android:name="org.unifiedhub.truly_notices.TrulyNoticesProvider" android:exported="false" tools:replace="android:exported" />
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+        <!-- truly_share_copy is here only to read a photo off the clipboard
+             for pasting into a message (2026-12-02). Its "Copy to
+             Clipboard" entry in Android's Share menu is left out: Truly One
+             already puts one there, and two would show side by side. -->
+        <activity android:name="org.unifiedhub.truly_share_copy.CopyActivity" tools:node="remove" />
+    </application>
+    <!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+    </queries>
+</manifest>

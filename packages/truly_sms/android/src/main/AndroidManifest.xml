@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- truly_sms: being the phone's default SMS app (the user asked,
+     2026-10-22: any Truly Suite app with truly_sms can be the default SMS
+     app, and can text for our other apps; "GROUP PACKAGES BASED ON WHAT
+     GOOGLE PLAY STORE ALLOWS").
+
+     GOOGLE PLAY: every SMS permission and every part of the SMS role is
+     here and nowhere else. An app gets them only by choosing truly_sms, and
+     must then really be a texting app (its texting screens, truly_sms's
+     SmsPage, in view), with Play's Permissions Declaration Form for the
+     default SMS handler. The classes named here are truly_telephony's (its
+     SMS code, shared with call blocking), except SmsLinkActivity
+     and SmsShareActivity. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Being the default SMS app: Android requires it to take texts and
+         picture messages (MMS) as they arrive and to file them itself. -->
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.RECEIVE_MMS" />
+    <uses-permission android:name="android.permission.RECEIVE_WAP_PUSH" />
+    <!-- This phone's own number, left out of a group picture message's
+         people (truly_telephony's MmsStore.ownNumbers); here since
+         2026-10-27, so only the texting apps ask for it (the user asked). -->
+    <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" android:maxSdkVersion="25" />
+    <!-- No INTERNET or ACCESS_NETWORK_STATE (the user asked, 2026-11-16:
+         Truly Suite SMS with no internet at all): picture messages are
+         downloaded and sent by Android's own MMS service
+         (SmsManager.downloadMultimediaMessage / sendMultimediaMessage in
+         MmsStore.kt), which does the network itself. Link previews need
+         the app's own INTERNET: an app without it turns them off
+         (SmsThreadPage.linkPreviews = false). -->
+    <!-- "Text sent automatically" (AutoReplies.kt), and new texts. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Our other texting apps, told when the texting app changes
+         (SmsLinkSwitch.kt). -->
+    <queries>
+        <package android:name="com.trulysuite.sms" />
+    </queries>
+
+    <!-- Texts our other apps ask this app to send (AutoReplies.kt) are
+         guarded by com.trulysuite.permission.SEND_AUTO_REPLY, a signature
+         permission declared by truly_sms_request (which truly_sms uses), so
+         it is declared once in every app. -->
+
+    <application>
+        <!-- "Write a text to": SENDTO sms:/smsto:/mms:/mmsto: and links. -->
+        <activity
+            android:name="org.unifiedhub.truly_sms.SmsLinkActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.SENDTO" />
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="sms" />
+                <data android:scheme="smsto" />
+                <data android:scheme="mms" />
+                <data android:scheme="mmsto" />
+            </intent-filter>
+        </activity>
+
+        <!-- Android's share sheet (SmsShare.kt, the user asked 2026-10-27):
+             words, pictures, videos and sound shared "by text" open the
+             app, which asks who to send them to. Switched off with
+             SmsLinkActivity while the app gives way to another of ours
+             (SmsLinkSwitch.kt). Only kinds a text can carry; several files
+             of mixed kinds come as */*, and what a text cannot carry is
+             left out, said so. -->
+        <activity
+            android:name="org.unifiedhub.truly_sms.SmsShareActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="video/*" />
+                <data android:mimeType="audio/*" />
+                <data android:mimeType="text/x-vcard" />
+                <data android:mimeType="text/vcard" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="video/*" />
+                <data android:mimeType="audio/*" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+
+        <!-- The default SMS app's required parts (SmsStore.kt, and MmsStore.kt
+             for MMS): texts arriving, picture and group messages arriving,
+             and quick replies to a declined call. -->
+        <receiver
+            android:name="org.unifiedhub.truly_telephony.SmsDeliverReceiver"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.SMS_DELIVER" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="org.unifiedhub.truly_telephony.MmsPushReceiver"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_WAP_PUSH">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.WAP_PUSH_DELIVER" />
+                <data android:mimeType="application/vnd.wap.mms-message" />
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="org.unifiedhub.truly_telephony.HeadlessSmsSendService"
+            android:exported="true"
+            android:permission="android.permission.SEND_RESPOND_VIA_MESSAGE">
+            <intent-filter>
+                <action android:name="android.intent.action.RESPOND_VIA_MESSAGE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="sms" />
+                <data android:scheme="smsto" />
+                <data android:scheme="mms" />
+                <data android:scheme="mmsto" />
+            </intent-filter>
+        </service>
+        <receiver android:name="org.unifiedhub.truly_telephony.SmsSentReceiver" android:exported="false" />
+        <!-- Delivery reports, when the SMS settings ask for them. -->
+        <receiver android:name="org.unifiedhub.truly_telephony.SmsDeliveredReceiver" android:exported="false" />
+        <!-- Texts held by No Messages or a person's limits, let out when
+             they may come in, and texts sent later by Auto delay
+             (QuietRules.kt): alarms only this app sets. -->
+        <receiver android:name="org.unifiedhub.truly_telephony.HeldSmsReceiver" android:exported="false" />
+        <!-- A call-back reminder's time (CallbackOffers.kt, 2026-11-26). -->
+        <receiver android:name="org.unifiedhub.truly_telephony.CallbackReminderReceiver" android:exported="false" />
+        <receiver android:name="org.unifiedhub.truly_telephony.ScheduledSmsReceiver" android:exported="false" />
+        <!-- Picture and group messages (MmsStore.kt), downloaded and sent by
+             Android's MMS service (the files through truly_telephony's
+             MmsFileProvider). -->
+        <receiver android:name="org.unifiedhub.truly_telephony.MmsDownloadedReceiver" android:exported="false" />
+        <receiver android:name="org.unifiedhub.truly_telephony.MmsSentReceiver" android:exported="false" />
+        <receiver android:name="org.unifiedhub.truly_telephony.MmsRetryReceiver" android:exported="false" />
+        <receiver android:name="org.unifiedhub.truly_telephony.SmsReplyReceiver" android:exported="false" />
+
+        <!-- A text our other apps ask this one to send (AutoReplies.kt),
+             never out of sight: in the conversation, in a notification, and
+             in a bar in every Truly app until dismissed. Sent only while
+             this app is the default SMS app. The second action is Truly
+             Suite SMS App's own from before, kept for now. -->
+        <!-- The texting app changed (SmsLinkSwitch.kt, the user asked
+             2026-10-26): an app that gives way to another of ours shows its
+             "text with" door only while that one is not the texting app.
+             Android's word (sent to the old and new default app only), and
+             our apps passing it on; either way the phone is read again. -->
+        <receiver
+            android:name="org.unifiedhub.truly_sms.SmsDefaultReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.provider.action.DEFAULT_SMS_PACKAGE_CHANGED" />
+                <action android:name="com.trulysuite.action.SMS_DEFAULT_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="org.unifiedhub.truly_telephony.AutoReplyReceiver"
+            android:exported="true"
+            android:permission="com.trulysuite.permission.SEND_AUTO_REPLY">
+            <intent-filter>
+                <action android:name="com.trulysuite.action.SEND_AUTO_REPLY" />
+                <action android:name="com.trulysuite.sms.SEND_AUTO_REPLY" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

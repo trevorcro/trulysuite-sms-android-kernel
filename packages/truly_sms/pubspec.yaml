@@ -1,0 +1,65 @@
+name: truly_sms
+description: "Truly Suite SMS App's screens: the phone's texts, SMS settings, and every limit and block on texts, fine tuned; on the phone only, no account."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # The SMS settings and the per-person rules (PersonRulesStore, kept on
+  # the phone by number) are truly_hub's (truly_hub_sms.dart).
+  truly_hub:
+    path: ../truly_hub
+  truly_device:
+    path: ../truly_device
+  # Texts through the phone, and its side that holds texts back (QuietRules,
+  # ContactBans): the default SMS app's.
+  truly_telephony:
+    path: ../truly_telephony
+  truly_ui:
+    path: ../truly_ui
+  # The signature permission our apps ask each other to text with
+  # (declared there once), and asking for a text from these screens.
+  truly_sms_request:
+    path: ../truly_sms_request
+  shared_preferences: ^2.5.5
+  # The text conversation page, moved here from truly_hub with its composer
+  # (the user asked, 2026-10-27: the Hub reads only), and what it uses.
+  truly_device_contacts:
+    path: ../truly_device_contacts
+  truly_reminders:
+    path: ../truly_reminders
+  truly_media:
+    path: ../truly_media
+  # "Take a photo" for a text: the phone's own camera app through
+  # image_picker, never truly_camera (2026-11-16: no CAMERA, RECORD_AUDIO
+  # or Do Not Disturb in Truly Suite SMS).
+  image_picker: ^1.2.3
+  # A link's preview card in a text (widgets/link_preview.dart); off in an
+  # app with no internet (SmsThreadPage.linkPreviews).
+  http: ^1.6.0
+  share_plus: 13.3.1
+  # Not Receiving SMS Messages (Global): the one switch, its button and
+  # card, shared with truly_phone (2026-11-05).
+  truly_sms_away:
+    path: ../truly_sms_away
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  # Being the phone's default SMS app (android/, the user asked,
+  # 2026-10-22): the SMS permissions and the SMS role's parts are in this
+  # package's manifest alone, so an app is a texting app only by choosing
+  # truly_sms. Their code, and the channels, are truly_telephony's.
+  plugin:
+    platforms:
+      android:
+        package: org.unifiedhub.truly_sms
+        pluginClass: TrulySmsPlugin

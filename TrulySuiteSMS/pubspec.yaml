@@ -1,0 +1,85 @@
+name: truly_suite_sms
+description: "Truly Suite SMS: the phone's default SMS app, texts and picture messages, spam warnings, limits and blocks, scheduled texts and reminders; no internet, no account, no cloud, no backup."
+# ANDROID ONLY, NEVER FOR iPHONE (the user decided, 2026-12-14): iOS lets no
+# app be the SMS app or read texts, so this cannot work on an iPhone and
+# Apple would reject it. The ios/ folder is an unused leftover: do not build
+# it, and do not make iOS work here. apple_build.ps1 refuses this app.
+publish_to: 'none'
+
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Everything the app is (the user asked, 2026-10-22): the libraries All
+  # In One is to use too, and the shared look.
+  truly_sms:
+    path: ../packages/truly_sms
+  # The conversation screen and its hooks (TrulyHub), the per-person rules.
+  truly_hub:
+    path: ../packages/truly_hub
+  truly_device:
+    path: ../packages/truly_device
+  # Each top contact's colour (ContactColours), set going at start, and the
+  # phone number menu's Text, this app's own conversation.
+  truly_device_contacts:
+    path: ../packages/truly_device_contacts
+  truly_telephony:
+    path: ../packages/truly_telephony
+  truly_ui:
+    path: ../packages/truly_ui
+  # The Permissions card in settings: what the app uses, allowed or not,
+  # and Android's page for each (the user asked, 2026-10-27).
+  truly_permissions:
+    path: ../packages/truly_permissions
+  shared_preferences: ^2.5.5
+  # Block and Hide, shared with Spam Shield + Voicemail and the Phone (the
+  # user asked, 2026-11-16): this app drops blocked texts and keeps hidden
+  # ones aside, as the default SMS app.
+  truly_hide_block:
+    path: ../packages/truly_hide_block
+  # The bar every Truly app shows until dismissed, such as a text a
+  # Truly app sent by itself (the user asked, 2026-10-22).
+  truly_notices:
+    path: ../packages/truly_notices
+  # A photo on the clipboard read, to paste into a message (the user asked,
+  # 2026-12-02: "allow pasting photos into a message"): the one clipboard
+  # picture reader, as Truly One uses. No permission. Its "Copy to
+  # Clipboard" entry in Android's Share menu is taken out in the manifest:
+  # Truly One already puts one there.
+  truly_share_copy:
+    path: ../packages/truly_share_copy
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  # tool/store_screens_test.dart's helpers (Google Play's screenshots).
+  truly_store_screens:
+    path: ../packages/truly_store_screens
+  # The launcher icons (branding/truly-suite-icons/make_icons.js draws them).
+  flutter_launcher_icons: ^0.14.4
+
+# The Truly Suite icon (the user approved it, 2026-10-22): a chat bubble on its own
+# colour, the Truly yin-yang ring, the Truly t at the bottom left. Drawn by
+# branding/truly-suite-icons/make_icons.js into assets/icon; then run
+# `dart run flutter_launcher_icons`.
+flutter_launcher_icons:
+  image_path: "assets/icon/app_icon.png"
+  android: true
+  # Whatever shape the launcher cuts: the app's colour under the ring,
+  # the symbol and the t.
+  adaptive_icon_background: "assets/icon/app_icon_background.png"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+  min_sdk_android: 24
+  ios: true
+  image_path_ios: "assets/icon/app_icon_ios.png"
+  # The App Store rejects icons with transparency.
+  remove_alpha_ios: true
+
+flutter:
+  uses-material-design: true
