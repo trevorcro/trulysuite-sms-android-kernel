@@ -22,7 +22,8 @@ import android.util.Log
  *
  * While one of them is the default SMS app (and this app is not), this app's
  * [SmsLinkActivity] is switched off, so it is not offered; otherwise it is
- * on. Its share door, [SmsShareActivity] (Android's share sheet), goes with
+ * on. Its share door, truly_share_receive's ShareReceiveActivity (Android's
+ * share sheet; truly_sms's own SmsShareActivity until 2026-12-18), goes with
  * it (the user asked, 2026-10-27). An app without the meta-data is never touched (Truly Suite SMS).
  *
  * Android offers to make an app the default SMS app only while that activity
@@ -43,6 +44,7 @@ object SmsLinkSwitch {
     const val DEFER_TO = "org.unifiedhub.truly_sms.deferTo"
     const val ACTION_CHANGED = "com.trulysuite.action.SMS_DEFAULT_CHANGED"
     private const val OURS_ONLY = "com.trulysuite.permission.SEND_AUTO_REPLY"
+    private const val SHARE_DOOR = "org.unifiedhub.truly_share_receive.ShareReceiveActivity"
 
     /** Our apps with truly_sms, told when the texting app changes (the manifest's <queries> names them). */
     // Spam Shield + Voicemail is no texting app since the split (the user
@@ -76,7 +78,9 @@ object SmsLinkSwitch {
 
     private fun setShown(context: Context, shown: Boolean) {
         setShown(context, ComponentName(context, SmsLinkActivity::class.java), shown)
-        setShown(context, ComponentName(context, SmsShareActivity::class.java), shown)
+        // The share door, truly_share_receive's (named, not linked: another
+        // plugin's class). In Truly Suite SMS it takes only "by text" kinds.
+        setShown(context, ComponentName(context.packageName, SHARE_DOOR), shown)
     }
 
     private fun setShown(context: Context, door: ComponentName, shown: Boolean) {

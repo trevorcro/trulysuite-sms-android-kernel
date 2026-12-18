@@ -22,6 +22,10 @@ dependencies:
     path: ../truly_telephony
   truly_ui:
     path: ../truly_ui
+  # Android's share sheet's door ("by text": SmsShare), given its MIME
+  # types in this package's manifest (2026-12-18; SmsShareActivity before).
+  truly_share_receive:
+    path: ../truly_share_receive
   # The signature permission our apps ask each other to text with
   # (declared there once), and asking for a text from these screens.
   truly_sms_request:
@@ -47,6 +51,10 @@ dependencies:
   # card, shared with truly_phone (2026-11-05).
   truly_sms_away:
     path: ../truly_sms_away
+  # Each person's rules and the timed rules (silence their texts, for how
+  # long, with a reply), shared with the Phone and Spam Shield (2026-12-18).
+  truly_person_rules:
+    path: ../truly_person_rules
 
 dev_dependencies:
   flutter_test:

@@ -9,8 +9,8 @@
      must then really be a texting app (its texting screens, truly_sms's
      SmsPage, in view), with Play's Permissions Declaration Form for the
      default SMS handler. The classes named here are truly_telephony's (its
-     SMS code, shared with call blocking), except SmsLinkActivity
-     and SmsShareActivity. -->
+     SMS code, shared with call blocking), except SmsLinkActivity (this
+     package's) and ShareReceiveActivity (truly_share_receive's). -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- Being the default SMS app: Android requires it to take texts and
@@ -66,19 +66,22 @@
             </intent-filter>
         </activity>
 
-        <!-- Android's share sheet (SmsShare.kt, the user asked 2026-10-27):
-             words, pictures, videos and sound shared "by text" open the
-             app, which asks who to send them to. Switched off with
-             SmsLinkActivity while the app gives way to another of ours
+        <!-- Android's share sheet (the user asked 2026-10-27): words,
+             pictures, videos and sound shared "by text" open the app, which
+             asks who to send them to (sms_share.dart). The door is
+             truly_share_receive's ShareReceiveActivity since 2026-12-18
+             (this package's own SmsShareActivity before); its filters are
+             given here, merged into that package's element. Switched off
+             with SmsLinkActivity while the app gives way to another of ours
              (SmsLinkSwitch.kt). Only kinds a text can carry; several files
              of mixed kinds come as */*, and what a text cannot carry is
-             left out, said so. -->
+             left out, said so. A file over 100 MB is left out uncopied, and
+             names are kept plain (a picture message's part names). -->
         <activity
-            android:name="org.unifiedhub.truly_sms.SmsShareActivity"
-            android:exported="true"
-            android:excludeFromRecents="true"
-            android:noHistory="true"
-            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            android:name="org.unifiedhub.truly_share_receive.ShareReceiveActivity"
+            android:exported="true">
+            <meta-data android:name="truly.share.maxBytes" android:value="104857600" />
+            <meta-data android:name="truly.share.plainNames" android:value="true" />
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
