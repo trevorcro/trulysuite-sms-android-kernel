@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Truly Suite SMS App</string>
+	<string>SMS App by Truly</string>
 	<key>NSContactsUsageDescription</key>
 	<string>Your contacts put names to the people in your conversations.</string>
 	<key>NSCameraUsageDescription</key>

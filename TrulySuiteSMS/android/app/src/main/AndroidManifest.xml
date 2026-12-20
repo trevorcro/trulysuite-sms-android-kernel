@@ -35,8 +35,9 @@
          where the phone-app permissions and the phone role's parts live
          (the user asked, 2026-10-26), so Play sees an SMS app only. -->
     <application
-        android:label="Truly Suite SMS App"
+        android:label="SMS App by Truly"
         android:name="${applicationName}"
+        android:hasFragileUserData="true"
         android:icon="@mipmap/ic_launcher">
         <activity android:screenOrientation="portrait"
             android:name=".MainActivity"
