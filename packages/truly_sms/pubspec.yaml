@@ -53,8 +53,11 @@ dependencies:
     path: ../truly_sms_away
   # Each person's rules and the timed rules (silence their texts, for how
   # long, with a reply), shared with the Phone and Spam Shield (2026-12-18).
-  truly_person_rules:
-    path: ../truly_person_rules
+  # Since 2026-12-21 through truly_contact_control, the one home for how a
+  # person may reach you (it re-exports truly_person_rules and
+  # truly_hide_block; Truly One sets the same rules through it).
+  truly_contact_control:
+    path: ../truly_contact_control
 
 dev_dependencies:
   flutter_test:

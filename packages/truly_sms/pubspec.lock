@@ -809,6 +809,20 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.7.12"
+  truly_apps:
+    dependency: transitive
+    description:
+      path: "../truly_apps"
+      relative: true
+    source: path
+    version: "0.1.0"
+  truly_contact_control:
+    dependency: "direct main"
+    description:
+      path: "../truly_contact_control"
+      relative: true
+    source: path
+    version: "0.2.0"
   truly_device:
     dependency: "direct main"
     description:
@@ -834,6 +848,13 @@ packages:
     dependency: transitive
     description:
       path: "../truly_folder_access"
+      relative: true
+    source: path
+    version: "0.1.0"
+  truly_hide_block:
+    dependency: transitive
+    description:
+      path: "../truly_hide_block"
       relative: true
     source: path
     version: "0.1.0"
@@ -866,7 +887,7 @@ packages:
     source: path
     version: "0.1.0"
   truly_person_rules:
-    dependency: "direct main"
+    dependency: transitive
     description:
       path: "../truly_person_rules"
       relative: true
@@ -883,6 +904,13 @@ packages:
     dependency: "direct main"
     description:
       path: "../truly_reminders"
+      relative: true
+    source: path
+    version: "0.1.0"
+  truly_ringtones:
+    dependency: transitive
+    description:
+      path: "../truly_ringtones"
       relative: true
     source: path
     version: "0.1.0"
