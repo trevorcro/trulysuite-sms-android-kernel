@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- truly_sms_permission (2026-12-21): the plain SMS permissions on their
+     own, so each is declared in exactly one package (packages grouped by
+     permission). Used by truly_sms (being the default SMS app) and
+     truly_cloud_text (Cloud Text Messaging by Truly: texting from the
+     account's other devices, Google Play's "cross-device synchronization or
+     transfer of SMS" exception). RECEIVE_SMS, RECEIVE_MMS, RECEIVE_WAP_PUSH
+     and the SMS role's parts stay truly_sms's: an app with only this package
+     is never offered as the phone's texting app. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+</manifest>

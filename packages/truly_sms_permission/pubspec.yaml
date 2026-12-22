@@ -1,0 +1,23 @@
+name: truly_sms_permission
+description: "The plain SMS permissions, READ_SMS and SEND_SMS, on their own (2026-12-21, for Cloud Text Messaging by Truly): truly_sms (the default SMS app) and truly_cloud_text (texting from your other devices) both take them from here, so each permission is declared in exactly one package. The SMS role's parts (SMS_DELIVER, SENDTO, RESPOND_VIA_MESSAGE) stay truly_sms's alone."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+
+flutter:
+  # Only the manifest's permissions (android/); the plugin class does nothing.
+  plugin:
+    platforms:
+      android:
+        package: com.trulysuite.truly_sms_permission
+        pluginClass: TrulySmsPermissionPlugin

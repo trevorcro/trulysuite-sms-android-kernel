@@ -4,8 +4,11 @@
      app, and can text for our other apps; "GROUP PACKAGES BASED ON WHAT
      GOOGLE PLAY STORE ALLOWS").
 
-     GOOGLE PLAY: every SMS permission and every part of the SMS role is
-     here and nowhere else. An app gets them only by choosing truly_sms, and
+     GOOGLE PLAY: every part of the SMS role is here and nowhere else, and
+     every SMS permission but READ_SMS / SEND_SMS (truly_sms_permission's
+     since 2026-12-21, which this package depends on; Cloud Text Messaging
+     takes them alone, without the role). An app gets the role only by
+     choosing truly_sms, and
      must then really be a texting app (its texting screens, truly_sms's
      SmsPage, in view), with Play's Permissions Declaration Form for the
      default SMS handler. The classes named here are truly_telephony's (its
@@ -14,9 +17,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- Being the default SMS app: Android requires it to take texts and
-         picture messages (MMS) as they arrive and to file them itself. -->
-    <uses-permission android:name="android.permission.READ_SMS" />
-    <uses-permission android:name="android.permission.SEND_SMS" />
+         picture messages (MMS) as they arrive and to file them itself.
+         READ_SMS and SEND_SMS are truly_sms_permission's since 2026-12-21
+         (shared with truly_cloud_text, each permission in one package);
+         this package depends on it, so they are still in every app with
+         truly_sms. -->
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.RECEIVE_MMS" />
     <uses-permission android:name="android.permission.RECEIVE_WAP_PUSH" />

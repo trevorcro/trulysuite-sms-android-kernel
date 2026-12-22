@@ -20,6 +20,10 @@ dependencies:
   # ContactBans): the default SMS app's.
   truly_telephony:
     path: ../truly_telephony
+  # READ_SMS and SEND_SMS (its manifest), shared with truly_cloud_text
+  # (2026-12-21); the SMS role's parts stay in this package's manifest.
+  truly_sms_permission:
+    path: ../truly_sms_permission
   truly_ui:
     path: ../truly_ui
   # Android's share sheet's door ("by text": SmsShare), given its MIME
