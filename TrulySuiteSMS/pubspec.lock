@@ -995,6 +995,13 @@ packages:
       relative: true
     source: path
     version: "0.1.0"
+  truly_sms_permission:
+    dependency: transitive
+    description:
+      path: "../packages/truly_sms_permission"
+      relative: true
+    source: path
+    version: "0.1.0"
   truly_sms_request:
     dependency: transitive
     description:
